@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative — Remar Ira Balbacal</title>
+<meta name="description" content="Games, vlogs, animation, writing and creative projects by Remar Ira Balbacal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Moontime&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #25274D;        /* brand navy */
+    --bg-2: #1E2042;      /* deeper navy */
+    --card: #2E3058;      /* navy lifted toward #464866 */
+    --line: #464866;      /* brand slate */
+    --text: #F2F3F7;
+    --muted: #AAABB8;     /* brand gray */
+    --accent: #2E9CCA;    /* brand sky blue */
+    --accent-2: #29648A;  /* brand steel blue */
+    --radius: 14px;
+    --serif: "Merriweather", Georgia, serif;
+    --script: "Moontime", cursive;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    --sans: "Open Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(30,32,66,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: var(--mono); font-weight: 700; color: var(--text); }
+  .logo span { color: var(--accent); }
+  .links { display: flex; gap: 22px; }
+  .links a { color: var(--muted); font-size: .93rem; }
+  .links a:hover { color: var(--text); text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; }
+  .tag { font-family: var(--mono); color: var(--accent-2); font-size: .9rem; margin-bottom: 14px; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.15; margin-bottom: 18px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { color: var(--muted); font-size: 1.12rem; max-width: 640px; margin-bottom: 30px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: .95rem; }
+  .btn-main { background: var(--accent); color: #1a1405; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn:hover { text-decoration: none; opacity: .9; }
+  .stats { display: flex; gap: 40px; margin-top: 52px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 1.8rem; color: var(--text); }
+  .stat span { color: var(--muted); font-size: .88rem; }
+
+  /* Sections */
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .kicker { font-family: var(--mono); color: var(--accent); font-size: .85rem; margin-bottom: 8px; }
+  h2 { font-size: 1.9rem; margin-bottom: 14px; }
+  .intro { color: var(--muted); max-width: 640px; margin-bottom: 34px; }
+
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+  .card ul { color: var(--muted); font-size: .94rem; padding-left: 18px; margin-top: 10px; }
+  .card li { margin-bottom: 6px; }
+  .icon { font-family: var(--mono); color: var(--accent-2); font-size: .85rem; margin-bottom: 12px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { font-family: var(--mono); font-size: .78rem; padding: 4px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--muted); }
+  .status { display: inline-block; font-size: .75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .s-done { background: rgba(95,194,168,.15); color: var(--accent-2); }
+  .s-wip { background: rgba(242,181,68,.15); color: var(--accent); }
+
+  /* Experience */
+  .job { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .job-head h3 { font-size: 1.2rem; }
+  .job-head .org { color: var(--accent); font-weight: 600; }
+  .job-head .when { color: var(--muted); font-family: var(--mono); font-size: .85rem; }
+  .job ul { color: var(--muted); padding-left: 18px; }
+  .job li { margin-bottom: 8px; }
+
+  /* Skills */
+  .skills { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .skill-group h4 { font-size: .95rem; margin-bottom: 8px; color: var(--text); }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact .intro { margin: 0 auto 30px; }
+  .contact .btns { justify-content: center; }
+  footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+
+  @media (max-width: 640px) {
+    .links { display: none; }
+    .hero { padding: 64px 0 48px; }
+    section { padding: 56px 0; }
+    .stats { gap: 26px; }
+  }
+
+  /* Brand */
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; font-size: .8rem; color: var(--muted); }
+  .logo:hover { text-decoration: none; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr .9fr; gap: 48px; align-items: center; }
+  .script { font-family: var(--serif); font-size: clamp(2.6rem, 6vw, 4rem); color: var(--text); line-height: 1.05; font-weight: 700; }
+  .surname { font-family: var(--serif); font-size: clamp(2.6rem, 6vw, 4rem); color: var(--muted); line-height: 1.05; font-weight: 700; margin-bottom: 22px; }
+  .signature { font-family: var(--script); font-size: 2.2rem; color: var(--muted); line-height: 1; margin-bottom: 8px; }
+  .role { font-family: var(--serif); font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.35; margin-bottom: 16px; }
+  .role em { font-style: normal; color: var(--accent); }
+  .photo { width: 100%; max-width: 340px; aspect-ratio: 1; border-radius: 18px; object-fit: cover; border: 3px solid var(--line); box-shadow: 0 0 0 10px rgba(46,156,202,.08); justify-self: end; }
+  .btn-main { background: var(--accent); color: #fff; }
+  .s-done { background: rgba(46,156,202,.16); color: var(--accent); }
+  .s-wip { background: rgba(170,171,184,.14); color: var(--muted); }
+  .icon, .tag { color: var(--accent); }
+  .kicker { color: var(--accent); }
+  section:nth-of-type(even) { background: var(--bg-2); }
+  .footer-mark { margin-bottom: 10px; display: flex; justify-content: center; }
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+    .photo { justify-self: start; max-width: 220px; order: -1; }
+  }
+</style>
+<style>
+  .cards { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  /* [2026-12-10] Ginawang ".ccard" lang (dati "a.ccard") para pwede ring <div> ang card.
+     Kailangan ito sa "My Games" card kasi may mga button siya sa loob,
+     at bawal sa HTML ang link (<a>) sa loob ng isa pang link. */
+  .ccard { display: block; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: border-color .2s, transform .2s; }
+  a.ccard:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
+  .ccard .num { font-family: var(--mono); color: var(--accent); font-size: .8rem; }
+  .ccard h3 { margin: 10px 0 8px; font-size: 1.15rem; }
+  .ccard p { color: var(--muted); font-size: .93rem; }
+  .ccard .go { display: inline-block; margin-top: 14px; font-size: .85rem; font-weight: 600; color: var(--accent); }
+  .soon { color: var(--muted) !important; }
+  .page-hero { padding: 80px 0 56px; }
+  .yt { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-top: 30px; }
+  .yt p { color: var(--muted); flex: 1; min-width: 220px; }
+
+  /* [2026-12-10] Mga button sa loob ng card (hal. Mobile Legends / CODM sa "My Games").
+     flex-wrap = bababa sa susunod na linya kapag makitid ang screen (phone). */
+  .ccard:hover { border-color: var(--accent); }
+  .pick { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .pick .btn { padding: 9px 16px; font-size: .85rem; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#AAABB8" stroke-width="1.2"/><text x="20" y="26.5" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="18" font-weight="600" fill="#AAABB8">R</text></svg>REMAR IRA</a>
+    <div class="links">
+      <a href="index.html">Work</a>
+      <a href="#watch">Watch</a>
+      <a href="#read">Read</a>
+      <a href="#create">Create</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <p class="tag">// Beyond the code</p>
+    <h1 class="script">Creative</h1>
+    <p class="lead">Games, vlogs, animation and writing. The things I make for fun, and the skills I pick up along the way. If one of them inspires you to learn something new, that's the whole point.</p>
+    <div class="yt">
+      <p><strong style="color:var(--text)">Remar Ira on YouTube</strong><br>Hobbies, games and the skills I've learned, shared to motivate others to start learning too.</p>
+      <a href="https://www.youtube.com/@remarira4075" class="btn btn-main" target="_blank" rel="noopener">Visit my channel</a>
+    </div>
+  </div>
+</header>
+
+<section id="watch">
+  <div class="wrap">
+    <p class="kicker">01 · Watch</p>
+    <h2>Videos</h2>
+    <p class="intro">Gameplay, everyday vlogs and animation experiments.</p>
+    <div class="cards">
+      <div class="ccard"><span class="num">01</span><h3>My Games</h3><p>Gameplay videos, tips and the games I enjoy. Pick a game:</p>
+        <div class="pick">
+          <a href="https://www.youtube.com/playlist?list=PLeeweEriQdK1gxbAV7c56arYo8lY1e61K" class="btn btn-main" target="_blank" rel="noopener">Mobile Legends</a>
+          <a href="https://www.youtube.com/playlist?list=PLeeweEriQdK1fQFQu0vj6waXfGPEoM9GQ" class="btn btn-main" target="_blank" rel="noopener">Call of Duty Mobile</a>
+        </div>
+      </div>
+      <a class="ccard" href="#" aria-disabled="true"><span class="num">02</span><h3>My Vlog</h3><p>Everyday moments and things I'm learning.</p><span class="go soon">Coming soon</span></a>
+      <a class="ccard" href="#" aria-disabled="true"><span class="num">03</span><h3>My Animation</h3><p>Short animation projects and experiments.</p><span class="go soon">Coming soon</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="read">
+  <div class="wrap">
+    <p class="kicker">02 · Read</p>
+    <h2>Writing</h2>
+    <p class="intro">Thoughts in words: short quotes, poems and my own story.</p>
+    <div class="cards">
+      <a class="ccard" href="#" aria-disabled="true"><span class="num">01</span><h3>My Quotes</h3><p>Short lines I live by and keep coming back to.</p><span class="go soon">Coming soon</span></a>
+      <a class="ccard" href="#" aria-disabled="true"><span class="num">02</span><h3>My Poems</h3><p>Poems written over the years.</p><span class="go soon">Coming soon</span></a>
+      <a class="ccard" href="#" aria-disabled="true"><span class="num">03</span><h3>My Story</h3><p>Where I came from and how I got here.</p><span class="go soon">Coming soon</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="create">
+  <div class="wrap">
+    <p class="kicker">03 · Create</p>
+    <h2>Creative projects</h2>
+    <p class="intro">Visual work, web work and other things I'm learning outside my day job.</p>
+    <div class="cards">
+      <a class="ccard" href="#" aria-disabled="true"><span class="num">01</span><h3>Photo Editing</h3><p>Retouching, color grading and graphic edits.</p><span class="go soon">Coming soon</span></a>
+      <a class="ccard" href="https://www.youtube.com/@remarira4075" target="_blank" rel="noopener"><span class="num">02</span><h3>Video Editing</h3><p>Editing my own videos from raw clips to upload.</p><span class="go">See the videos →</span></a>
+      <a class="ccard" href="index.html"><span class="num">03</span><h3>Web Design</h3><p>Personal sites and pages, including this one.</p><span class="go">See my work →</span></a>
+      <a class="ccard" href="https://www.youtube.com/playlist?list=PLeeweEriQdK2STdtIO4ojvhTsG_oZmc6y" target="_blank" rel="noopener"><span class="num">04</span><h3>My Trading</h3><p>Videos from my trading journey and what I'm learning along the way.</p><span class="go">Watch on YouTube →</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><div class="footer-mark"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#AAABB8" stroke-width="1.2"/><text x="20" y="26.5" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="18" font-weight="600" fill="#AAABB8">R</text></svg></div><div class="signature">Remar Ira</div>© <span id="yr"></span> Remar Ira Balbacal · Built with HTML and CSS</div>
+</footer>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
